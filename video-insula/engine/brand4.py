@@ -266,7 +266,7 @@ V = [
    CUT(M3 + 'i0630_cut.png', 540, 1400, 1150, (1206, 1500), in_='up', idle=False),
    PROFILE(at='visualizzazioni'), capy=1660, capbox=True, capsize=54),
  # 2 full clip shrinks into a 3D wall of reels
- S(WALL(THUMBS, VIEWS, at=0.9), SHRINK_CLIP('assets/mike_clips/mike_dieta.mp4', at=0.9),
+ S(WALL(THUMBS, VIEWS, at=0.9), SHRINK_CLIP('assets/mike_v4/dieta_clean.mp4', at=0.9),
    BADGE('15,1 Mln iscritti', 540, 1480, at='YouTube', size=60), capy=1640, capbox=True),
  # 3 phone + green circle + big number + script word with reflection; swaps to TikTok
  S(H(f'<div class="cr" style="width:700px;height:700px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2E5443,{GREEN} 70%)"></div>', 540, 740, depth=-200,
@@ -317,7 +317,7 @@ V = [
  # 14 dark: floating tilted video cards
  S(VCARD(M4 + 'th_greys.jpg', 300, 520, 500, 290, -8, at=0, k='img'),
    VCARD(M4 + 'th_good.jpg', 780, 820, 500, 290, 7, at='House', k='img'),
-   VCARD('assets/mike_clips/mike_dieta.mp4', 360, 1180, 380, 540, -5, at='bufale'),
+   VCARD('assets/mike_v4/dieta_clean.mp4', 360, 1180, 380, 540, -5, at='bufale'),
    H('<svg width="900" height="900" viewBox="0 0 100 100"><path d="M25,12 L88,50 L25,88Z" fill="none" stroke="rgba(244,238,227,.06)" stroke-width="3" stroke-linejoin="round"/></svg>', 540, 900, depth=-300),
    RIBBON(0, 'rgba(179,152,116,.18)'), dark=True, capy=1600),
  # 15 notes list
