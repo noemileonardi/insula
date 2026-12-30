@@ -30,6 +30,10 @@ CSS=f'''
 *{{box-sizing:border-box}}html,body{{margin:0;background:#ccc}}
 .s{{position:relative;width:1080px;height:1350px;overflow:hidden;font-family:Jost;color:{INK};margin-bottom:20px;
  background:radial-gradient(55% 32% at 12% 10%,#EDE3F1 0%,rgba(237,227,241,0) 70%),radial-gradient(48% 30% at 90% 32%,#F2E7D4 0%,rgba(242,231,212,0) 70%),radial-gradient(60% 34% at 22% 88%,#E3ECE4 0%,rgba(227,236,228,0) 70%),radial-gradient(40% 26% at 86% 94%,#EFE4D2 0%,rgba(239,228,210,0) 70%),#F8F4EE}}
+.still .a,.still .fl3,.still .wig,.still .nudge{{animation:none!important}}
+.still .prog i.cur::after{{animation:none}}
+.still .dr{{animation:none;stroke-dashoffset:0}}
+.still .a[style*='--r']{{transform:rotate(var(--r))}}
 .s.dk{{background:radial-gradient(70% 45% at 70% 30%,#2A4A3C 0%,#1A3329 55%,#132820 100%);color:{CR}}}
 .abs{{position:absolute}}
 .a{{animation:var(--k) var(--d,.8s) cubic-bezier(.2,.85,.25,1) var(--t,0s) both}}
@@ -87,7 +91,7 @@ CSS=f'''
 def frame(i,body,dark=False,last=False):
     pr=''.join(f'<i class="{"on" if k<i-1 else ("cur" if k==i-1 else "")}"></i>' for k in range(N))
     arrow=f'<i>SCORRI <svg class="nudge" width="40" height="14" viewBox="0 0 46 14" fill="none" stroke="currentColor" stroke-width="2"><path d="M0 7 H44 M37 1 L44 7 L37 13"/></svg></i>' if not last else ''
-    return f'''<section class="s{' dk' if dark else ''}" id="s{i}">
+    return f'''<section class="s{' dk' if dark else ''}{' still' if i==1 else ''}" id="s{i}">
 <div class="top">INSULA<small>MEDICAL COMMUNICATION</small><b>{i:02d} / {N:02d}</b></div><div class="prog">{pr}</div>
 {body}
 <div class="bot">@INSULAMEDICALAGENCY{arrow}</div></section>'''
@@ -98,7 +102,7 @@ def burst(cx,cy,r,c,t,n=14,w=2.4):
 S=[]
 # 1 COVER
 S.append(frame(1,f'''{sym(-150,-40,980,'#3E6B57','#E8DCC4',.32,.09)}
-<svg class="abs" style="left:0;top:0" width="1080" height="1350">{burst(840,330,150,GO2,.2)}{burst(640,200,80,LIL,1.0,12,2)}{burst(960,620,70,GO2,1.6,12,2)}{burst(200,250,60,LIL,.6,10,2)}</svg>
+<svg class="abs" style="left:0;top:0" width="1080" height="1350">{burst(840,330,150,GO2,-1.3)}{burst(640,200,80,LIL,-.5)}{burst(960,620,70,GO2,-1.9,12,2)}{burst(200,250,60,LIL,-1.0,10,2)}</svg>
 <div class="abs a" {A('pop',.9,.7,'--r:-6deg;left:640px;top:440px')}><div class="stk wig" style="background:{LIL};color:{G}">{ic(I['bookmark'],30,G,6)} SALVALO PER IL 31</div></div>
 <div class="abs a" style="--k:up;--t:.1s;left:80px;top:470px"><div class="k">SEI UN MEDICO?</div></div>
 <div class="abs" style="left:76px;top:545px"><div class="h a" {A('up',.25,.9,'font-size:118px')}>Cosa pubblicare</div><div class="h a" {A('up',.4,.9,'font-size:118px')}>il <em class="mark">31 dicembre</em></div><div class="h a" {A('up',.55,.9,'font-size:118px')}>se sei medico.</div></div>
